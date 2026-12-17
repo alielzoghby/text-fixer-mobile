@@ -80,12 +80,12 @@ export default function App() {
       <StatusBar style="light" />
       <Text style={styles.title}>✨ Text Fixer</Text>
       <Text style={styles.muted}>
-        Select text in any app, then tap <Text style={styles.bold}>Fix</Text> or{' '}
-        <Text style={styles.bold}>Translate</Text> in the menu next to Copy / Paste (sometimes under ⋮).
+        Select text in any app, then tap <Text style={styles.bold}>✨ Fix</Text> or{' '}
+        <Text style={styles.bold}>✨ Translate</Text> in the menu next to Copy / Paste (sometimes under ⋮).
       </Text>
       <Text style={styles.muted}>
         Samsung hides them at first: in that menu tap ⋮ → <Text style={styles.bold}>Manage apps</Text>, turn on both
-        Text Fixer entries (Fix and Translate), then select the text again.
+        Text Fixer entries (✨ Fix and ✨ Translate), then select the text again.
       </Text>
 
       {status?.ok && !editingServer && <Text style={styles.ok}>{status.text}</Text>}

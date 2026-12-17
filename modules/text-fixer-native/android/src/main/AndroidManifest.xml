@@ -2,7 +2,7 @@
   <uses-permission android:name="android.permission.INTERNET" />
 
   <application>
-    <!-- Text selection menu ("Fix" / "Translate" next to Copy / Paste). One activity, two entries. -->
+    <!-- Text selection menu ("✨ Fix" / "✨ Translate" next to Copy / Paste). One activity, two entries. -->
     <activity
       android:name="com.alielzoghby.textfixer.nativebridge.ProcessTextActivity"
       android:exported="false"
@@ -13,7 +13,7 @@
     <activity-alias
       android:name="com.alielzoghby.textfixer.nativebridge.FixTextAlias"
       android:targetActivity="com.alielzoghby.textfixer.nativebridge.ProcessTextActivity"
-      android:label="Fix"
+      android:label="✨ Fix"
       android:exported="true">
       <intent-filter>
         <action android:name="android.intent.action.PROCESS_TEXT" />
@@ -24,7 +24,7 @@
     <activity-alias
       android:name="com.alielzoghby.textfixer.nativebridge.TranslateTextAlias"
       android:targetActivity="com.alielzoghby.textfixer.nativebridge.ProcessTextActivity"
-      android:label="Translate"
+      android:label="✨ Translate"
       android:exported="true">
       <intent-filter>
         <action android:name="android.intent.action.PROCESS_TEXT" />
