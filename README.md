@@ -3,9 +3,10 @@
 نسخة الموبايل من [Text Fixer](https://github.com/alielzoghby/text-fixer)، بتكلّم نفس السيرفر [ai-text](https://github.com/alielzoghby/ai-text).
 
 ## الاستخدام
-- **منيو التحديد (شغال على طول):** حدد نص في أي برنامج ← في المنيو اللي فيها Copy / Paste (أحيانًا تحت ⋮) دوس **Fix** أو **Translate**.
+- **منيو التحديد (شغال على طول):** حدد نص في أي برنامج ← في المنيو اللي فيها Copy / Paste (أحيانًا تحت ⋮) دوس **✨ Fix** أو **✨ Translate** (مش Translate بتاع سامسونج).
   - في خانة كتابة: الجزء المتحدد بيتبدل بالنتيجة.
   - في نص للقراية بس (رسالة، صفحة): النتيجة بتظهر في نافذة فيها **Copy**.
+  - **سامسونج بيخفيهم أول مرة:** في نفس المنيو دوس ⋮ ← **Manage apps** ← فعّل الاتنين Text Fixer (✨ Fix و ✨ Translate) ← Done، وحدد النص تاني.
 - **الزرار العايم ✨ (اختياري):** من البرنامج ← Floating button ← فعّله، وبعدين Accessibility ← Installed apps ← **Text Fixer floating button**.
   - دوسة: يصحّح الجزء المتحدد، أو الخانة كلها لو مفيش تحديد.
   - دوسة طويلة: Shorten · Friendlier · More formal · Translate · Restore original.
@@ -15,7 +16,7 @@
 ## إزاي بيتبني ويتحدّث (EAS)
 - كل push على `main` بيشغّل `.eas/workflows/deploy.yml`:
   - تعديل JavaScript بس (`App.tsx` مثلًا) ← **EAS Update** يوصل للبرنامج المتسطّب لوحده (بيتحمّل في الخلفية ويشتغل المرة الجاية اللي تفتحه).
-  - تعديل native (Kotlin في `modules/text-fixer-native`، أو `app.json`، أو مكتبة native جديدة) ← **APK جديد** على EAS، تسطّبه من لينك الـ build.
+  - تعديل native (Kotlin في `modules/text-fixer-native`، أو `app.json`، أو الأيقونات في `assets/`، أو مكتبة native جديدة) ← **APK جديد** على EAS، تسطّبه من لينك الـ build.
 - `runtimeVersion` بالـ fingerprint، فالتحديث مش بيروح لنسخة native مش متوافقة معاه.
 
 ## الكود

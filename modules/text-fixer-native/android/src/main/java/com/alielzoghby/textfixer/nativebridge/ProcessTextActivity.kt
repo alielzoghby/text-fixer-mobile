@@ -12,7 +12,7 @@ import android.os.Looper
 import android.widget.Toast
 
 /**
- * "Fix" / "Translate" in the text selection menu of any app (ACTION_PROCESS_TEXT).
+ * "✨ Fix" / "✨ Translate" in the text selection menu of any app (ACTION_PROCESS_TEXT).
  * In a text box the selection is replaced; in read-only text the result is shown with Copy.
  */
 class ProcessTextActivity : Activity() {
