@@ -29,6 +29,8 @@ export default function App() {
   const [draft, setDraft] = useState('');
   const [result, setResult] = useState('');
   const [working, setWorking] = useState<Action | null>(null);
+  // The server box is only needed until a key is saved and works; "Server settings" brings it back.
+  const [editingServer, setEditingServer] = useState(() => !settings.hasApiKey);
 
   // Coming back from Android's Accessibility settings: show whether the service is on now.
   useEffect(() => {
@@ -52,6 +54,7 @@ export default function App() {
     try {
       const model = await TextFixer.checkServer();
       setStatus({ text: `Connected · default model ${model}`, ok: true });
+      setEditingServer(false);
     } catch (e) {
       setStatus({ text: e instanceof Error ? e.message : String(e), ok: false });
     } finally {
@@ -80,31 +83,44 @@ export default function App() {
         Select text in any app, then tap <Text style={styles.bold}>Fix</Text> or{' '}
         <Text style={styles.bold}>Translate</Text> in the menu next to Copy / Paste (sometimes under ⋮).
       </Text>
+      <Text style={styles.muted}>
+        Samsung hides them at first: in that menu tap ⋮ → <Text style={styles.bold}>Manage apps</Text>, turn on both
+        Text Fixer entries (Fix and Translate), then select the text again.
+      </Text>
 
-      <Section title="Server">
-        <Label text="Address" />
-        <TextInput
-          style={styles.input}
-          value={baseUrl}
-          onChangeText={setBaseUrl}
-          autoCapitalize="none"
-          autoCorrect={false}
-          keyboardType="url"
-        />
-        <Label text="API key (the server's API_SECRET)" />
-        <TextInput
-          style={styles.input}
-          value={apiKey}
-          onChangeText={setApiKey}
-          secureTextEntry
-          autoCapitalize="none"
-          autoCorrect={false}
-          placeholder={settings.hasApiKey ? 'Saved ✓ (type to replace)' : 'Paste the key'}
-          placeholderTextColor="#777"
-        />
-        <Button label={checking ? 'Checking…' : 'Save and check'} onPress={saveServer} disabled={checking} />
-        {status && <Text style={[styles.status, { color: status.ok ? '#6fd08c' : '#ff8a8a' }]}>{status.text}</Text>}
-      </Section>
+      {status?.ok && !editingServer && <Text style={styles.ok}>{status.text}</Text>}
+
+      {editingServer && (
+        <Section title="Server">
+          <Label text="Address" />
+          <TextInput
+            style={styles.input}
+            value={baseUrl}
+            onChangeText={setBaseUrl}
+            autoCapitalize="none"
+            autoCorrect={false}
+            keyboardType="url"
+          />
+          <Label text="API key (the server's API_SECRET)" />
+          <TextInput
+            style={styles.input}
+            value={apiKey}
+            onChangeText={setApiKey}
+            secureTextEntry
+            autoCapitalize="none"
+            autoCorrect={false}
+            placeholder={settings.hasApiKey ? 'Saved ✓ (type to replace)' : 'Paste the key'}
+            placeholderTextColor="#777"
+          />
+          <Button label={checking ? 'Checking…' : 'Save and check'} onPress={saveServer} disabled={checking} />
+          {status && <Text style={[styles.status, { color: status.ok ? '#6fd08c' : '#ff8a8a' }]}>{status.text}</Text>}
+          {settings.hasApiKey && (
+            <Pressable onPress={() => setEditingServer(false)}>
+              <Text style={styles.link}>Hide</Text>
+            </Pressable>
+          )}
+        </Section>
+      )}
 
       <Section title="Tone">
         <Chips values={TONES} selected={settings.tone} onPick={(tone) => save({ tone })} />
@@ -161,6 +177,16 @@ export default function App() {
           </Text>
         )}
       </Section>
+
+      {!editingServer && (
+        <Pressable
+          onPress={() => {
+            setStatus(null);
+            setEditingServer(true);
+          }}>
+          <Text style={[styles.link, styles.centered]}>Server settings</Text>
+        </Pressable>
+      )}
 
       <Text style={styles.version}>
         {Updates.updateId ? `Update ${Updates.updateId.slice(0, 8)}` : 'Built-in version'}
@@ -246,5 +272,7 @@ const styles = StyleSheet.create({
   warning: { color: '#ffd27a', fontSize: 14, lineHeight: 20 },
   ok: { color: '#6fd08c', fontSize: 14 },
   result: { color: 'white', fontSize: 15, backgroundColor: '#23232f', borderRadius: 8, padding: 12, marginTop: 4 },
+  link: { color: '#a9abff', fontSize: 14, paddingVertical: 4 },
+  centered: { textAlign: 'center' },
   version: { color: '#777', fontSize: 12, textAlign: 'center', marginTop: 8 },
 });
