@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="text_fixer_accessibility_description">Shows a small ✨ button next to the text box you are typing in. Tapping it sends that text to your Text Fixer server and puts the fixed text back. Nothing is sent until you tap the button.</string>
+</resources>
