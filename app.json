@@ -1,25 +1,39 @@
 {
   "expo": {
-    "name": "text-fixer-mobile",
+    "name": "Text Fixer",
     "slug": "text-fixer-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
-    },
+    "userInterfaceStyle": "dark",
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#5B5FC7",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.alielzoghby.textfixer"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "platforms": [
+      "android"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "018df447-110b-47cd-a8b2-eecc641883ac"
+      }
+    },
+    "owner": "alisaad97",
+    "updates": {
+      "url": "https://u.expo.dev/018df447-110b-47cd-a8b2-eecc641883ac"
+    },
+    "ios": {}
   }
 }

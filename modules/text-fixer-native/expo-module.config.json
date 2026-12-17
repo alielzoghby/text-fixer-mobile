@@ -1,0 +1,6 @@
+{
+  "platforms": ["android"],
+  "android": {
+    "modules": ["com.alielzoghby.textfixer.nativebridge.TextFixerNativeModule"]
+  }
+}

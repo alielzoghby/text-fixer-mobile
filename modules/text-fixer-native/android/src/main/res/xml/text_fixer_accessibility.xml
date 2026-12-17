@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only what the floating button needs: notice the focused text box, read and replace its text. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+  android:accessibilityEventTypes="typeViewFocused|typeViewTextSelectionChanged|typeViewTextChanged|typeWindowStateChanged|typeWindowContentChanged"
+  android:accessibilityFeedbackType="feedbackGeneric"
+  android:accessibilityFlags="flagDefault|flagReportViewIds"
+  android:canRetrieveWindowContent="true"
+  android:notificationTimeout="150"
+  android:description="@string/text_fixer_accessibility_description" />

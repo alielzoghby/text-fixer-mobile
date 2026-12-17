@@ -1,0 +1,50 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.INTERNET" />
+
+  <application>
+    <!-- Text selection menu ("Fix" / "Translate" next to Copy / Paste). One activity, two entries. -->
+    <activity
+      android:name="com.alielzoghby.textfixer.nativebridge.ProcessTextActivity"
+      android:exported="false"
+      android:excludeFromRecents="true"
+      android:noHistory="true"
+      android:taskAffinity=""
+      android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    <activity-alias
+      android:name="com.alielzoghby.textfixer.nativebridge.FixTextAlias"
+      android:targetActivity="com.alielzoghby.textfixer.nativebridge.ProcessTextActivity"
+      android:label="Fix"
+      android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.PROCESS_TEXT" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="text/plain" />
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name="com.alielzoghby.textfixer.nativebridge.TranslateTextAlias"
+      android:targetActivity="com.alielzoghby.textfixer.nativebridge.ProcessTextActivity"
+      android:label="Translate"
+      android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.PROCESS_TEXT" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="text/plain" />
+      </intent-filter>
+    </activity-alias>
+
+    <!-- Floating button: only runs after you turn it on in Settings > Accessibility. -->
+    <service
+      android:name="com.alielzoghby.textfixer.nativebridge.BubbleService"
+      android:label="Text Fixer floating button"
+      android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+      android:exported="true">
+      <intent-filter>
+        <action android:name="android.accessibilityservice.AccessibilityService" />
+      </intent-filter>
+      <meta-data
+        android:name="android.accessibilityservice"
+        android:resource="@xml/text_fixer_accessibility" />
+    </service>
+  </application>
+</manifest>
